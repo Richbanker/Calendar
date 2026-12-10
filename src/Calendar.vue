@@ -2,7 +2,7 @@
   <div class="kalendar">
     <div class="zagolovok">
       <button type="button" @click="pred_mes" class="knopka" :aria-label="yazik === 'ru' ? 'Предыдущий месяц' : 'Previous month'">&lt;</button>
-      <span class="mes_god">{{ tekushiy_mes }} {{ tekushiy_god }}</span>
+      <h2 class="mes_god" aria-live="polite" aria-atomic="true">{{ tekushiy_mes }} {{ tekushiy_god }}</h2>
       <button type="button" @click="sled_mes" class="knopka" :aria-label="yazik === 'ru' ? 'Следующий месяц' : 'Next month'">&gt;</button>
     </div> 
     <div class="dni_nedeli">
@@ -202,6 +202,7 @@ export default {
   outline-offset: 2px;
 }
 .mes_god {
+  margin: 0;
   font-size: 18px;
   font-weight: bold;
 }

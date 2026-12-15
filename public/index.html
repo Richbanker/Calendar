@@ -1,23 +1,46 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vue Calendar Component</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e7d8be">
+  <title>Календарь | Бумажный планер</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: #35281f;
+      background: radial-gradient(ellipse at 50% 0, #f8edda 0, transparent 70%), #e7d8be;
+      font: 1rem/1.55 system-ui, sans-serif;
+    }
+    #app { width: min(100%, 37rem); margin-inline: auto; padding: 24px clamp(8px, 4vw, 28px) 36px; }
+    .agenda-kicker { color: #674733; font-weight: 750; font-size: .73rem; letter-spacing: .14em; }
+    h1 { margin: 2px 0; font: 700 clamp(2rem, 8vw, 3.5rem)/1.05 Georgia, serif; }
+    .agenda-intro { margin: 8px 0 22px; color: #634c3c; }
+    #selected-date-display {
+      display: none;
+      margin: 20px auto 0;
+      max-width: 32rem;
+      padding: 8px 12px;
+      color: #553b2c;
+      background: #fbf0d7;
+      border-left: 3px solid #846147;
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
 </head>
 <body>
-    <div id="app">
-        <h1>Тестовое задание - Календарь - Рабочие Руки - Илья </h1>
-        <Calendar 
-            :nachalnayaData="'2024-01-15'"
-            @vybrannaya-data="handleDateSelect"
-        />
-        <div id="debug-info" style="margin-top: 20px; padding: 10px; background: #e8f4fd; border-radius: 4px; font-size: 12px;">
-            <strong>Debug:</strong> Vue.js приложение загружено
-        </div>
-        <div id="selected-date-display" style="margin-top: 20px; padding: 10px; background: #f0f0f0; border-radius: 4px; display: none;">
-            <strong>Выбранная дата:</strong> <span id="selected-date-text"></span>
-        </div>
+  <main id="app">
+    <header>
+      <span class="agenda-kicker">БУМАЖНЫЙ ПЛАНЕР</span>
+      <h1>Календарь</h1>
+      <p class="agenda-intro">Листайте месяцы и выберите нужную дату.</p>
+    </header>
+    <Calendar @vybrannaya-data="handleDateSelect"></Calendar>
+    <div id="selected-date-display" role="status">
+      <strong>Выбранная дата:</strong> <span id="selected-date-text"></span>
     </div>
+  </main>
 </body>
 </html>

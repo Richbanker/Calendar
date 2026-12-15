@@ -172,101 +172,90 @@ export default {
 </script>
 <style scoped>
 .kalendar {
-  width: 300px;
-  font-family: Arial, sans-serif;
-  border: 1px solid #ddd;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 32rem;
+  margin-inline: auto;
+  padding: clamp(12px, 4vw, 26px);
+  color: #2f2922;
+  background: linear-gradient(155deg, #fffdfa, #faf0dc);
+  border: 1px solid #c8b58c;
+  border-top: 5px solid #6b4230;
+  border-radius: 12px 12px 8px 8px;
+  box-shadow: 0 3px 0 #e7d8b7, 0 5px 0 #c6b58c, 0 14px 30px #38221938;
+}
+.kalendar::before, .kalendar::after {
+  content: '';
+  position: absolute;
+  top: -11px;
+  left: 21%;
+  width: 10px;
+  height: 23px;
   border-radius: 8px;
-  padding: 16px;
-  background: white;
+  pointer-events: none;
+  background: linear-gradient(90deg, #5c534a, #e1d6c3 38%, #a4947b 70%, #494238);
+  box-shadow: 0 2px 3px #21170d70;
 }
+.kalendar::after { left: auto; right: 21%; }
 .zagolovok {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-}
-.knopka {
-  background: #f0f0f0;
-  border: none;
-  padding: 8px 12px;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 16px;
-}
-.knopka:hover {
-  background: #e0e0e0;
-}
-
-.knopka:focus-visible {
-  outline: 2px solid #0056b3;
-  outline-offset: 2px;
-}
-.mes_god {
-  font-size: 18px;
-  font-weight: bold;
-}
-.dni_nedeli {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  text-align: center;
   margin-bottom: 12px;
 }
-.den_nedeli {
-  text-align: center;
-  font-weight: bold;
-  color: #666;
-  padding: 8px 0;
+.mes_god {
+  font: 700 clamp(1.1rem, 3.8vw, 1.65rem)/1.15 Georgia, serif;
+  overflow-wrap: anywhere;
 }
-.setka_dney {
+.knopka, .yazik button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 5px 8px;
+  color: #493324;
+  border: 1px solid #9c8060;
+  border-radius: 7px;
+  background: linear-gradient(#fffdf5, #e8dcc5);
+  box-shadow: 0 2px 0 #b5a286;
+  font: 700 .88rem/1.1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.knopka:hover, .yazik button:hover { background: #e9dcc1; }
+.knopka:active, .yazik button:active { box-shadow: inset 0 2px 0 #a18b68; }
+.dni_nedeli, .setka_dney {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 2px;
-  margin-bottom: 20px;
+}
+.dni_nedeli { border-bottom: 1px solid #c7b698; margin-bottom: 3px; }
+.den_nedeli {
+  padding: 8px 0;
+  color: #654f3e;
+  text-align: center;
+  font: 700 clamp(.65rem, 2.8vw, .8rem)/1.1 system-ui, sans-serif;
 }
 .den_kalendarya {
+  min-height: 44px;
+  padding: 4px 0;
+  color: #30281e;
   border: 0;
+  border-bottom: 1px solid #d5c9ad;
+  border-radius: 5px;
   background: transparent;
-  font: inherit;
-  text-align: center;
-  padding: 8px 4px;
-  cursor: pointer;
-  border-radius: 4px;
-  transition: background-color 0.2s;
-}
-.den_kalendarya:hover:not(.drugoy_mes) {
-  background: #f5f5f5;
-}
-.den_kalendarya:focus-visible {
-  outline: 2px solid #0056b3;
-  outline-offset: 2px;
-}
-.drugoy_mes {
-  color: #ccc;
-  cursor: default;
-}
-.aktivniy {
-  background: #007bff;
-  color: white;
-}
-.segodnya {
-  font-weight: bold;
-  color: #28a745;
-}
-.yazik {
-  display: flex;
-  gap: 8px;
-  justify-content: center;
-}
-.yazik button {
-  padding: 6px 12px;
-  border: 1px solid #ddd;
-  background: white;
-  border-radius: 4px;
+  font: 650 .9rem/1 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
   cursor: pointer;
 }
-.yazik button.aktivniy {
-  background: #007bff;
-  color: white;
-  border-color: #007bff;
+.den_kalendarya:hover:not(:disabled) { background: #f0dfc1; }
+.den_kalendarya.drugoy_mes { color: #766b5b; cursor: default; }
+.den_kalendarya.segodnya { box-shadow: inset 0 0 0 2px #866245; }
+.den_kalendarya.aktivniy, .den_kalendarya.aktivniy:hover, .yazik button.aktivniy {
+  background: #714632;
+  border-color: #714632;
+  color: #fffaf1;
 }
+.kalendar button:focus-visible { outline: 2px solid #784327; outline-offset: -2px; }
+.yazik { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
 </style>

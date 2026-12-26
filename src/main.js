@@ -22,10 +22,14 @@ const app = new Vue({
       // Показываем блок с выбранной датой
       const displayBlock = document.getElementById('selected-date-display')
       const dateText = document.getElementById('selected-date-text')
+      const status = document.getElementById('selected-date-status')
       
       if (displayBlock && dateText) {
         dateText.textContent = date
         displayBlock.style.display = 'block'
+      }
+      if (status) {
+        status.textContent = `Выбранная дата: ${date}`
       }
     }
   }
